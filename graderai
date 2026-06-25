@@ -1,0 +1,62 @@
+git remote add origin https://github.com/hasedreal-spec/GRADERAI.git
+git branch -M main
+git push -u origin main<!DOCTYPE html>
+<html>
+<head>
+<title>Pokemon Card Grader</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+.box {
+    background: white;
+    padding: 20px;
+    margin: 50px auto;
+    width: 300px;
+    border-radius: 10px;
+}
+button {
+    padding: 10px 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Pokemon Card Grader</h1>
+
+    <label>Centering (1-10)</label><br>
+    <input type="number" id="centering"><br><br>
+
+    <label>Corners (1-10)</label><br>
+    <input type="number" id="corners"><br><br>
+
+    <label>Edges (1-10)</label><br>
+    <input type="number" id="edges"><br><br>
+
+    <label>Surface (1-10)</label><br>
+    <input type="number" id="surface"><br><br>
+
+    <button onclick="gradeCard()">Grade Card</button>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+function gradeCard() {
+    let c = Number(document.getElementById("centering").value);
+    let co = Number(document.getElementById("corners").value);
+    let e = Number(document.getElementById("edges").value);
+    let s = Number(document.getElementById("surface").value);
+
+    let grade = ((c + co + e + s) / 4).toFixed(1);
+
+    document.getElementById("result").innerText =
+        "Estimated Grade: PSA " + grade;
+}
+</script>
+
+</body>
+</html>
